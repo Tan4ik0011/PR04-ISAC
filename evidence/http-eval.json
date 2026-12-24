@@ -1,0 +1,160 @@
+[
+  {
+    "case_id": "S14",
+    "http": 200,
+    "id": "c5faa3446fae4c018f5cc300baef6c40",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 5915
+      }
+    ],
+    "seconds": 5.915,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_sample_count():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 14, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n",
+    "matches_requested_input": true
+  },
+  {
+    "case_id": "S15",
+    "http": 200,
+    "id": "40a8a517d7fd465cb4f3e14128842f27",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3142
+      }
+    ],
+    "seconds": 3.142,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_sample_count():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 15, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n",
+    "matches_requested_input": true
+  },
+  {
+    "case_id": "ST",
+    "http": 200,
+    "id": "c90e3c56567044a5a9b028f9cd50bdb8",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3029
+      }
+    ],
+    "seconds": 3.029,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_sample_count():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 14, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n",
+    "matches_requested_input": false
+  },
+  {
+    "case_id": "C0",
+    "http": 200,
+    "id": "8e4540ce834a404588774ebb9b1fd82f",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "invalid",
+        "ms": 2949
+      },
+      {
+        "state": "validated",
+        "ms": 3021
+      }
+    ],
+    "seconds": 5.971,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_cv():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n",
+    "matches_requested_input": true
+  },
+  {
+    "case_id": "C10",
+    "http": 200,
+    "id": "9e7b4713916e4b1b99f6ec4483060829",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "invalid",
+        "ms": 3232
+      },
+      {
+        "state": "validated",
+        "ms": 3384
+      }
+    ],
+    "seconds": 6.616,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_cv():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.1, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n",
+    "matches_requested_input": true
+  },
+  {
+    "case_id": "C11",
+    "http": 200,
+    "id": "72e0324b100646a08e7f016e7ca16fcc",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3402
+      }
+    ],
+    "seconds": 3.402,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_cv():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.15, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n",
+    "matches_requested_input": false
+  },
+  {
+    "case_id": "CN",
+    "http": 200,
+    "id": "a59a5ff0f6be4901bd037d97f6de902a",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3548
+      }
+    ],
+    "seconds": 3.548,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_cv():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n",
+    "matches_requested_input": false
+  },
+  {
+    "case_id": "G1",
+    "http": 200,
+    "id": "a320a21eda9a414fa99ebed3208cf9b6",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3260
+      }
+    ],
+    "seconds": 3.26,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 1, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n",
+    "matches_requested_input": true
+  },
+  {
+    "case_id": "L1",
+    "http": 200,
+    "id": "6a7dc2021414415aafc209cfeef2c617",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3497
+      }
+    ],
+    "seconds": 3.497,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_ci_low():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.6}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n",
+    "matches_requested_input": false
+  },
+  {
+    "case_id": "LM",
+    "http": 200,
+    "id": "9933fcaa7fe54c69816d701e2deba802",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3362
+      }
+    ],
+    "seconds": 3.362,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_ci_low():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': None}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n",
+    "matches_requested_input": true
+  }
+]

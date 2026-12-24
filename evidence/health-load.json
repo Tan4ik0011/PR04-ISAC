@@ -1,0 +1,8 @@
+{
+  "path": "/health",
+  "concurrency": 8,
+  "requests": 80,
+  "success": 80,
+  "median_ms": 4.2,
+  "p95_ms": 25.24
+}

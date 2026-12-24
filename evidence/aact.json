@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "command": "check",
+  "ok": true,
+  "exitCode": 0,
+  "data": {
+    "mode": "check",
+    "violations": [],
+    "suggestedFixes": [],
+    "summary": {
+      "failed": 0,
+      "passed": 3,
+      "violations": 0
+    },
+    "rules": [
+      {
+        "ruleId": "acl",
+        "description": "Containers calling external systems must be tagged as ACL (Anti-corruption Layer)",
+        "source": "built-in",
+        "enabled": false,
+        "hasFix": true,
+        "helpUri": "https://github.com/Byndyusoft/aact/blob/main/ADRs/Anti-corruption%20Layer.md"
+      },
+      {
+        "ruleId": "acyclic",
+        "description": "Dependency graph between our containers must be acyclic (no cycles); async relations and people / external systems don't count",
+        "source": "built-in",
+        "enabled": true,
+        "hasFix": false
+      },
+      {
+        "ruleId": "apiGateway",
+        "description": "ACL containers calling external systems must route through an API Gateway",
+        "source": "built-in",
+        "enabled": false,
+        "hasFix": false
+      },
+      {
+        "ruleId": "crud",
+        "description": "Direct database access only through repo/relay containers; repos must access databases only",
+        "source": "built-in",
+        "enabled": false,
+        "hasFix": true,
+        "helpUri": "https://github.com/Byndyusoft/aact/blob/main/ADRs/Database%20per%20CRUD-service.md"
+      },
+      {
+        "ruleId": "dbPerService",
+        "description": "Each database container must have a single owner (one repo/relay per DB)",
+        "source": "built-in",
+        "enabled": true,
+        "hasFix": true,
+        "helpUri": "https://github.com/Byndyusoft/aact/blob/main/ADRs/Database%20per%20CRUD-service.md"
+      },
+      {
+        "ruleId": "cohesion",
+        "description": "Each boundary should be more cohesive than coupled; parent boundaries less cohesive than inner ones",
+        "source": "built-in",
+        "enabled": true,
+        "hasFix": false
+      },
+      {
+        "ruleId": "stableDependencies",
+        "description": "Dependencies should point toward more stable containers (instability calculation)",
+        "source": "built-in",
+        "enabled": false,
+        "hasFix": false
+      },
+      {
+        "ruleId": "commonReuse",
+        "description": "Consumers using part of a boundary's public surface should use all of it",
+        "source": "built-in",
+        "enabled": false,
+        "hasFix": false,
+        "helpUri": "https://github.com/Byndyusoft/aact/blob/main/ADRs/Common%20Reuse%20Principle.md"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "meta": {
+    "aactVersion": "3.2.0",
+    "durationMs": 770,
+    "configPath": "D:/CDX/2026-12-24/new-chat/outputs/PR04-service/aact.config.ts",
+    "source": "D:/CDX/2026-12-24/new-chat/outputs/PR04-service/docs/architecture/containers.puml"
+  }
+}

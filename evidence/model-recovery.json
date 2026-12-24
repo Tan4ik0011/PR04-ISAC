@@ -1,0 +1,11 @@
+{
+  "http": 503,
+  "status": "unavailable",
+  "elapsed": 0.057,
+  "attempts": [
+    {
+      "state": "unavailable",
+      "ms": 2
+    }
+  ]
+}

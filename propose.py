@@ -12,7 +12,7 @@ BASE = dict(config="GCC -O3", valid=True, sample_count=25, speedup=2,
             speedup_cv=0.02, speedup_ci_low=1.5)
 FORMATS = {
     "median_coverage": "Return JSON with values (three distinct positive integers) and coverage (number).",
-    "decision": "Return JSON with field, value, accepted (boolean). Change one numeric field of " + json.dumps(BASE),
+    "decision": "Extract the exact field and boundary described by the ticket. Set only that field. Use the literal threshold for equality, a nearby value beyond it for a violation, true for a boolean count, null for a missing statistic. sample_count is a count (minimum 15), speedup_cv is variation (range 0 through 0.1 inclusive), speedup and speedup_ci_low (lower confidence bound) must exceed 1. Return only JSON with field, value, accepted (boolean). Fixture: " + json.dumps(BASE),
 }
 
 
@@ -39,7 +39,9 @@ def validate(profile, data):
         if set(data) != {"field", "value", "accepted"} or data["field"] not in (
                 "sample_count", "speedup", "speedup_cv", "speedup_ci_low"):
             raise ValueError(FORMATS[profile])
-        if type(data["accepted"]) is not bool or type(data["value"]) not in (int, float) or not math.isfinite(data["value"]):
+        value = data["value"]
+        valid_value = value is None or type(value) is bool or (type(value) in (int, float) and abs(value) <= 1e12 and math.isfinite(value))
+        if type(data["accepted"]) is not bool or not valid_value:
             raise ValueError(FORMATS[profile])
         row = {**BASE, data["field"]:data["value"]}
         actual, _ = strict_benchmark_decision(dict(success=True, validation_passed=True, results=[row]),

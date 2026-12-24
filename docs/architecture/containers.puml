@@ -1,0 +1,14 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+Person(dev, "Разработчик ISAC")
+System_Boundary(pr04, "ПР04") {
+  Container(ui, "Веб-форма", "HTML / JavaScript")
+  Container(api, "API и проверка", "FastAPI / Python")
+  Container(model, "Qwen 2.5 Coder", "llama.cpp")
+  ContainerDb(records, "Статистика запросов", "SQLite")
+}
+Rel(dev, ui, "Отправляет задачу")
+Rel(ui, api, "Передаёт профиль и описание", "HTTP/JSON")
+Rel(api, model, "Запрашивает данные для теста", "HTTP/JSON")
+Rel(api, records, "Сохраняет статус и длительность", "sqlite3")
+@enduml
