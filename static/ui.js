@@ -23,8 +23,8 @@ async function python(){
 async function webModel(){
   if(!navigator.gpu) throw Error("Браузер не предоставляет WebGPU. Используйте быстрый пример или локальный API.");
   if(!modelPromise) modelPromise=(async()=>{
-    const {CreateMLCEngine}=await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
-    return await CreateMLCEngine("Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC",{initProgressCallback:r=>get("status").textContent=r.text});
+    const {CreateMLCEngine,prebuiltAppConfig}=await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
+    return await CreateMLCEngine("Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC",{appConfig:{...prebuiltAppConfig,cacheBackend:"indexeddb"},initProgressCallback:r=>get("status").textContent=r.text});
   })().catch(e=>{modelPromise=undefined;throw e;});
   return modelPromise;
 }
@@ -74,3 +74,4 @@ async function run(demo){
   }catch(e){get("status").textContent=e.message;}finally{for(const id of ["demo","generate"])get(id).disabled=false;}
 }
 get("demo").onclick=()=>run(true);get("generate").onclick=()=>run(false);
+
