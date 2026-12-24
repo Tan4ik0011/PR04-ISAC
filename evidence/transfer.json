@@ -1,0 +1,86 @@
+[
+  {
+    "case": "H1",
+    "match": true,
+    "id": "6b40ddb3c7f943aba23b536b6f958c7a",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 4983
+      }
+    ],
+    "seconds": 4.983,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_sample_count():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 16, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n"
+  },
+  {
+    "case": "H2",
+    "match": true,
+    "id": "69f6f0ffc7d4449fb3ed67538400a30e",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 2869
+      }
+    ],
+    "seconds": 2.869,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_sample_count():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 7, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n"
+  },
+  {
+    "case": "H3",
+    "match": true,
+    "id": "10c9bc26c6794c88a98871ec683cc7d2",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3168
+      }
+    ],
+    "seconds": 3.168,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_cv():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.08, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is True\n"
+  },
+  {
+    "case": "H4",
+    "match": true,
+    "id": "72ee3feecee34cbeb56bd91af3e1284e",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3167
+      }
+    ],
+    "seconds": 3.167,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_cv():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.35, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n"
+  },
+  {
+    "case": "H5",
+    "match": true,
+    "id": "19963faaf13b48809969e55f6873f519",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3339
+      }
+    ],
+    "seconds": 3.339,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup_ci_low():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 2, 'speedup_cv': 0.02, 'speedup_ci_low': 0.97}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n"
+  },
+  {
+    "case": "H6",
+    "match": true,
+    "id": "faa3977091fc4ccfb3ebce48fb8e8926",
+    "status": "validated",
+    "attempts": [
+      {
+        "state": "validated",
+        "ms": 3019
+      }
+    ],
+    "seconds": 3.019,
+    "pytest": "from Backend.benchmark_stats import strict_benchmark_decision\n\n\ndef test_boundary_speedup():\n    row = {'config': 'GCC -O3', 'valid': True, 'sample_count': 25, 'speedup': 0.82, 'speedup_cv': 0.02, 'speedup_ci_low': 1.5}\n    result = dict(success=True, validation_passed=True, results=[row])\n    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=('GCC -O3',))\n    assert accepted is False\n"
+  }
+]

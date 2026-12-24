@@ -22,3 +22,5 @@
 [Матрица ЛР1–7](docs/submission.md) · [Презентация](docs/PR04-demo.pptx) · [Видео демо](evidence/demo.webm) · [Эксперименты](docs/quality-report.md)
 
 Для CPU-генерации на GitHub участник с правом запуска выбирает Actions → Generate with Qwen → Run workflow. Успешный запуск публикует тест и протокол как артефакт qwen-test. [Проверенный запуск](https://github.com/Tan4ik0011/PR04-ISAC/actions/runs/51628596026).
+
+[Дополнительная оценка на шести новых задачах](evidence/transfer.json) · [Эксплуатация и проверка отказа](docs/operations.md) · [Публичный дашборд](https://tan4ik0011.github.io/PR04-ISAC/status.html)
