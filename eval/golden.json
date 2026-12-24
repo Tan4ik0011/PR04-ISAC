@@ -1,0 +1,112 @@
+[
+  {
+    "id": "S14",
+    "requirement": "При минимуме 15 отклонить серию из 14 замеров.",
+    "input": {
+      "sample_count": 14
+    },
+    "expected": [
+      false,
+      "insufficient_samples:GCC -O3"
+    ]
+  },
+  {
+    "id": "S15",
+    "requirement": "Принять ровно 15 валидных замеров.",
+    "input": {
+      "sample_count": 15
+    },
+    "expected": [
+      true,
+      "selected_strict"
+    ]
+  },
+  {
+    "id": "ST",
+    "requirement": "Отклонить логическое значение в поле количества.",
+    "input": {
+      "sample_count": true
+    },
+    "expected": [
+      false,
+      "insufficient_samples:GCC -O3"
+    ]
+  },
+  {
+    "id": "C0",
+    "requirement": "Принять нулевую вариативность.",
+    "input": {
+      "speedup_cv": 0
+    },
+    "expected": [
+      true,
+      "selected_strict"
+    ]
+  },
+  {
+    "id": "C10",
+    "requirement": "Принять значение CV на верхнем пороге.",
+    "input": {
+      "speedup_cv": 0.1
+    },
+    "expected": [
+      true,
+      "selected_strict"
+    ]
+  },
+  {
+    "id": "C11",
+    "requirement": "Отклонить CV выше порога.",
+    "input": {
+      "speedup_cv": 0.11
+    },
+    "expected": [
+      false,
+      "unstable_cv:GCC -O3"
+    ]
+  },
+  {
+    "id": "CN",
+    "requirement": "Отклонить отрицательный CV.",
+    "input": {
+      "speedup_cv": -0.01
+    },
+    "expected": [
+      false,
+      "unstable_cv:GCC -O3"
+    ]
+  },
+  {
+    "id": "G1",
+    "requirement": "Отклонить ускорение ровно единица.",
+    "input": {
+      "speedup": 1
+    },
+    "expected": [
+      false,
+      "no_confident_gain:GCC -O3"
+    ]
+  },
+  {
+    "id": "L1",
+    "requirement": "Отклонить нижнюю границу, равную порогу ускорения.",
+    "input": {
+      "speedup_ci_low": 1
+    },
+    "expected": [
+      false,
+      "no_confident_gain:GCC -O3"
+    ]
+  },
+  {
+    "id": "LM",
+    "requirement": "Сообщить об отсутствующей нижней границе.",
+    "input": {
+      "speedup_ci_low": null
+    },
+    "expected": [
+      false,
+      "missing_statistics:GCC -O3"
+    ]
+  }
+]

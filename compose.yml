@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      QWEN_URL: http://model:8080/v1/chat/completions
+    volumes: [jobs:/service/data]
+  model:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-hf","Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M","--alias","Qwen2.5-Coder-7B-Instruct","--host","0.0.0.0","--port","8080","-c","2048"]
+    volumes: [weights:/root/.cache]
+volumes:
+  jobs:
+  weights:

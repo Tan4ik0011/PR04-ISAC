@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ПР04 · Регрессионные тесты ISAC</title>
+<link rel="stylesheet" href="style.css"><main><header>ISAC / ПР04</header><h1>Проверка требований</h1>
+<p>Превратите описание ошибки в тест Python. Быстрый пример воспроизводит сохранённый ответ Qwen для бага покрытия.</p>
+<label for="profile">Что проверяем</label><select id="profile"><option value="median_coverage">Покрытие интервала медианы</option><option value="decision">Решение по результату бенчмарка</option></select>
+<label for="ticket">Требование или багрепорт</label><textarea rows="4" id="ticket" maxlength="4000"></textarea>
+<div><button id="generate">Сгенерировать с Qwen</button><button id="demo" class="secondary">Запустить проверенный пример</button></div>
+<p id="info"></p><output id="status" aria-live="polite"></output><pre id="code" hidden></pre><a id="download" hidden download="test_proposed.py">Скачать pytest-тест</a>
+<footer><a href="https://github.com/Tan4ik0011/PR04-ISAC">Исходный код</a> · <a href="https://github.com/Tan4ik0011/ISSAVCTest/pull/1">Баг и исправление</a></footer></main>
+<script type="module" src="ui.js"></script></html>
