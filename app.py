@@ -27,4 +27,12 @@ def create(ticket: Ticket,response: Response):
     response.status_code = {"validated":200,"unavailable":503,"rejected":422}[result["status"]]
     return result
 
+@app.get("/api/alerts")
+def alerts():
+    from monitor import connect
+    with closing(connect()) as con:
+        return [dict(at=at,state=state) for at,state in con.execute(
+            "SELECT at,state FROM events ORDER BY seq DESC LIMIT 20")]
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent/"static",html=True),name="web")
+

@@ -21,9 +21,29 @@ jobs:
         if: github.event_name == 'push'
         with:
           path: static
+  model-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run -d --name model -p 127.0.0.1:18084:8080 ghcr.io/ggml-org/llama.cpp:server -hf Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M --alias Qwen2.5-Coder-7B-Instruct --host 0.0.0.0 --port 8080 -c 2048 -ngl 0 -t 4
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:18084/health; then exit 0; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' model)" != true ]; then docker logs model; exit 1; fi
+            sleep 5
+          done
+          docker logs model
+          exit 1
+      - run: python -m eval.gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-gate
+          path: quality-gate.json
   publish:
     if: github.event_name == 'push'
-    needs: verify
+    needs: [verify, model-quality]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -35,3 +55,4 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
+

@@ -1,6 +1,14 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверки ПР04</title><link rel="stylesheet" href="style.css"><main><header>ISAC / ПР04</header><h1>Проверки релиза</h1><p id="build" aria-live="polite">Загружаем состояние GitHub Actions…</p><p><a id="ci" href="https://github.com/Tan4ik0011/PR04-ISAC/actions">Журнал CI</a></p><h2>Последний контрольный прогон</h2><p id="benchmark"></p><h2>Генерация на сервере</h2><p id="server"></p><a href="./">Открыть генератор</a></main><script type="module">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверки ПР04</title><link rel="stylesheet" href="style.css"><main><header>ISAC / ПР04</header><h1>Проверки релиза</h1><p id="build" aria-live="polite">Загружаем состояние GitHub Actions…</p><p><a id="ci" href="https://github.com/Tan4ik0011/PR04-ISAC/actions">Журнал CI</a></p><h2>Последний контрольный прогон</h2><p id="benchmark"></p><h2>Генерация на сервере</h2><p id="server"></p><output id="alert" aria-live="polite"></output><a href="./">Открыть генератор</a></main><script type="module">
 const el=id=>document.getElementById(id);
 try{const r=await fetch("https://api.github.com/repos/Tan4ik0011/PR04-ISAC/actions/workflows/check.yml/runs?branch=main&per_page=1");if(!r.ok)throw Error();const [job]=(await r.json()).workflow_runs;el("build").textContent=job.head_sha.slice(0,7)+" · "+(job.conclusion||job.status);el("ci").href=job.html_url;}catch{el("build").textContent="GitHub не ответил. Полный журнал доступен по ссылке."}
 try{const r=await fetch("./measurements.json");const d=await r.json();el("benchmark").textContent=d.count+" задач, исполняемых тестов "+d.runnable+", точных совпадений по входу "+d.exact+". Медиана времени запроса "+d.seconds+" с.";}catch{el("benchmark").textContent="Файл измерений недоступен."}
 if(location.hostname.endsWith(".github.io")){el("server").textContent="Публичная страница выполняет генерацию в браузере. Агрегаты SQLite доступны в серверном варианте.";}else{try{const data=await(await fetch("./api/metrics")).json();el("server").textContent=data.map(r=>r.status+" · "+r.count+" запросов, среднее "+r.mean_seconds+" с").join(" / ")||"Запросов пока нет.";}catch{el("server").textContent="Серверные метрики недоступны."}}
+if(!location.hostname.endsWith(".github.io")){
+  async function checkAlert(){
+    try{const r=await fetch("./api/alerts");if(!r.ok)throw Error();const [a]=await r.json();el("alert").textContent=a?((a.state==="firing"?"Оповещение: модель недоступна":"Модель доступна")+" · "+a.at):"Монитор собирает данные."}
+    catch{el("alert").textContent="Журнал оповещений недоступен."}
+  }
+  checkAlert();setInterval(checkAlert,3000);
+}
 </script></html>
+
