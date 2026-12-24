@@ -1,0 +1,55 @@
+name: Generate with Qwen
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [median_coverage, decision]
+        default: median_coverage
+        description: Test profile
+      ticket:
+        required: true
+        description: Public requirement or bug report (no private data)
+        default: "For three observations the actual coverage is 0.75. Choose three distinct positive integers. Use exactly the output keys values and coverage."
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run -d --name model -p 127.0.0.1:18084:8080 ghcr.io/ggml-org/llama.cpp:server -hf Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M --alias Qwen2.5-Coder-7B-Instruct --host 0.0.0.0 --port 8080 -c 2048 -ngl 0 -t 4
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:18084/health; then exit 0; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' model)" != true ]; then docker logs model; exit 1; fi
+            sleep 5
+          done
+          docker logs model
+          exit 1
+      - name: Generate and verify
+        env:
+          TICKET: ${{ inputs.ticket }}
+          PROFILE: ${{ inputs.profile }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from engine import generate
+          result = generate(os.environ["PROFILE"], os.environ["TICKET"])
+          Path("generation.json").write_text(json.dumps(result, indent=2))
+          if not result["pytest"]:
+              raise SystemExit(result["status"])
+          Path("test_proposed.py").write_text(result["pytest"])
+          PY
+          pip install pytest
+          python -m pytest -q test_proposed.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-test
+          path: |
+            generation.json
+            test_proposed.py
+          retention-days: 7
