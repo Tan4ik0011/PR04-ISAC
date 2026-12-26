@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПР04 · Ревью тестов ISAC</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;background:#f3f5f7;color:#162739;font:16px/1.5 system-ui;padding:20px}
+h1{font-size:clamp(26px,4vw,36px);margin:8px 0}h2{font-size:19px;margin:6px 0}
+small,label{font-weight:650;color:#24635f}article,header{padding:22px;border:1px solid #d5dfe6;background:white;border-radius:12px;margin:15px 0}
+pre{overflow:auto;padding:16px;background:#132b3a;color:#e3f6f7;border-radius:8px;font:14px/1.55 Consolas,monospace}
+input,select,button{display:block;font:inherit;color:#162739;background:white;border:1px solid #96a9b5;border-radius:6px;padding:10px;width:100%;margin-top:5px}
+button{color:white;background:#11675f;cursor:pointer;width:auto;margin:0}button:disabled{background:#61727d;cursor:default}
+div{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+footer{position:sticky;bottom:0;background:#f3f5f7;border-top:1px solid #cad7df;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:620px){div{grid-template-columns:1fr}article,header{padding:13px}body{padding:10px}}
+</style>
+<header><small>ISAC / ПР04 · ЛР5</small><h1>Независимое ревью тестов</h1>
+<p>Прочитайте требование и сверьте входные данные и ожидаемый результат. Можно ли принять этот тест в проект без изменений? Для каждой задачи укажите решение и краткую причину.</p>
+<p>Форма работает локально. После заполнения сохраните JSON до закрытия страницы. Данные не отправляются на сервер.</p>
+<label>Имя или псевдоним ревьюера<input id="reviewer" required></label></header>
+<main>{{CARDS}}</main>
+<footer><strong id="summary" aria-live="polite"></strong><button disabled id="save">Скачать протокол JSON</button></footer>
+<script>
+const reviewer=document.getElementById('reviewer'), save=document.getElementById('save');
+function collect(){
+  const rows=Array.from(document.querySelectorAll('article'), card=>({
+    id:card.dataset.key, decision:card.querySelector('select').value,
+    reason:card.querySelector('input').value.trim()
+  }));
+  const completed=rows.filter(r=>r.decision && r.reason).length;
+  const accepted=rows.filter(r=>r.decision==='accepted').length;
+  const ready=completed===10 && reviewer.value.trim()!=='';
+  save.disabled=!ready;
+  document.getElementById('summary').textContent=ready ?
+    'Без правок принято '+accepted+' из 10 · '+accepted*10+'%' :
+    'Заполнено '+completed+' из 10'+(reviewer.value.trim()?'':' · Укажите ревьюера');
+  return ready ? {reviewer:reviewer.value.trim(),run:'{{RUN}}',rows,accepted,total:10,percent:accepted*10} : null;
+}
+document.addEventListener('input',collect);
+save.onclick=()=>{
+  const data=collect(); if(!data)return;
+  data.at=new Date().toISOString();
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download='ISAC-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+collect();
+</script></html>

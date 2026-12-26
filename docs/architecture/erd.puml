@@ -1,0 +1,19 @@
+@startuml
+entity "jobs" as jobs {
+ * id : TEXT <<PK>>
+ --
+ profile : TEXT
+ status : TEXT
+ attempts : INTEGER
+ elapsed : REAL
+}
+entity "events" as events {
+ * seq : INTEGER <<PK>>
+ --
+ at : TEXT (UTC)
+ state : healthy | firing
+}
+note bottom of events
+Independent monitor stream; no per-request foreign key.
+end note
+@enduml

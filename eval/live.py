@@ -1,5 +1,6 @@
 """Exercise the real HTTP service and verify the generated tests on ISAC."""
 import json
+from eval.gate import inspect_decision
 import os
 import subprocess
 import sys
@@ -31,15 +32,10 @@ def main():
         for ticket in tickets:
             status,out=fetch("/api/tests",{"profile":"decision","text":ticket["requirement"]})
             row={"case_id":ticket["id"],"http":status,**out}
-            if status==200:
-                import ast
-                tree=ast.parse(out["pytest"])
-                fn=tree.body[-1]
-                sample=ast.literal_eval(fn.body[0].value)
-                row["matches_requested_input"]=all(type(sample[k]) is type(v) and sample[k]==v for k,v in ticket["input"].items())
-                ns={}
-                exec(compile(tree,"test_generated.py","exec"),ns)
-                ns[fn.name]()
+            if status == 200:
+                sample, expected, field = inspect_decision(out["pytest"])
+                row["matches_requested_input"] = all(
+                    type(sample[k]) is type(v) and sample[k] == v for k,v in ticket["input"].items())
             rows.append(row)
             (ROOT/"evidence/http-eval.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
             print(ticket["id"],status,row.get("matches_requested_input"),flush=True)

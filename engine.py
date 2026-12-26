@@ -14,8 +14,33 @@ DB = Path(os.environ.get("PR04_DB", "data/jobs.sqlite"))
 def db():
     DB.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB, timeout=10)
-    conn.execute("CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, profile TEXT, status TEXT, attempts INTEGER, elapsed REAL)")
-    return conn
+    try:
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if version == 1:
+            indexes = {row[1] for row in conn.execute("PRAGMA index_list(jobs)")}
+            if "jobs_status" in indexes and "jobs_status_elapsed" not in indexes:
+                with conn:
+                    conn.execute("BEGIN IMMEDIATE")
+                    conn.execute("CREATE INDEX IF NOT EXISTS jobs_status_elapsed ON jobs(status, elapsed)")
+                    conn.execute("DROP INDEX IF EXISTS jobs_status")
+        if version == 0:
+            with conn:
+                conn.execute("BEGIN IMMEDIATE")
+                version = conn.execute("PRAGMA user_version").fetchone()[0]
+                if version == 0:
+                    conn.execute("CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, profile TEXT, status TEXT, attempts INTEGER, elapsed REAL)")
+                    columns = [row[1] for row in conn.execute("PRAGMA table_info(jobs)")]
+                    if columns != ["id", "profile", "status", "attempts", "elapsed"]:
+                        raise RuntimeError("Unexpected jobs columns")
+                    conn.execute("CREATE INDEX IF NOT EXISTS jobs_status_elapsed ON jobs(status, elapsed)")
+                    conn.execute("PRAGMA user_version=1")
+                    version = 1
+        if version != 1:
+            raise RuntimeError(f"Unsupported jobs schema {version}")
+        return conn
+    except Exception:
+        conn.close()
+        raise
 
 def ask(messages):
     data = dict(model=MODEL, temperature=0, seed=42, max_tokens=256, messages=messages)

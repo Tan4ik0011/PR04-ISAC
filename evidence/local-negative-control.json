@@ -1,0 +1,32 @@
+[
+  {
+    "case": "H1",
+    "correct": true,
+    "match": false
+  },
+  {
+    "case": "H2",
+    "correct": true,
+    "match": false
+  },
+  {
+    "case": "H3",
+    "correct": true,
+    "match": false
+  },
+  {
+    "case": "H4",
+    "correct": true,
+    "match": false
+  },
+  {
+    "case": "H5",
+    "correct": true,
+    "match": false
+  },
+  {
+    "case": "H6",
+    "correct": true,
+    "match": false
+  }
+]

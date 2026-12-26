@@ -1,0 +1,38 @@
+{
+  "scope": "local uvicorn, simulated model HTTP, shared temporary SQLite",
+  "steps": [
+    {
+      "version": "candidate",
+      "health": 200,
+      "alerts_http": 200,
+      "unavailable_jobs": 1
+    },
+    {
+      "version": "v1.0.0-course",
+      "health": 200,
+      "alerts_http": 404,
+      "unavailable_jobs": 1
+    },
+    {
+      "version": "candidate",
+      "health": 200,
+      "alerts_http": 200,
+      "unavailable_jobs": 1
+    }
+  ],
+  "generation_http": 503,
+  "events_oldest_first": [
+    {
+      "at": "2026-12-25T11:56:56.383877+00:00",
+      "state": "healthy"
+    },
+    {
+      "at": "2026-12-25T11:57:02.420425+00:00",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-25T11:57:05.447221+00:00",
+      "state": "healthy"
+    }
+  ]
+}

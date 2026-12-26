@@ -1,0 +1,5 @@
+services:
+  web:
+    image: ${PR04_WEB_IMAGE:?Specify the immutable image or local staging tag}
+  monitor:
+    image: ${PR04_MONITOR_IMAGE:?Specify the monitor image}

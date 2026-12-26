@@ -23,3 +23,26 @@ def test_disallowed_output(tmp_path,monkeypatch):
 
 def test_invalid_profile():
     assert TestClient(app).post("/api/tests",json={"profile":"unknown","text":"x"}).status_code==422
+def test_upgrade_preserves_existing_job(tmp_path,monkeypatch):
+    import sqlite3
+    path = tmp_path / "jobs.sqlite"
+    with sqlite3.connect(path) as con:
+        con.execute("CREATE TABLE jobs (id TEXT PRIMARY KEY, profile TEXT, status TEXT, attempts INTEGER, elapsed REAL)")
+        con.execute("INSERT INTO jobs VALUES ('old','decision','validated',1,5.0)")
+    monkeypatch.setattr(engine,"DB",path)
+    con = engine.db()
+    try:
+        assert con.execute("SELECT id FROM jobs").fetchall() == [("old",)]
+        assert con.execute("PRAGMA user_version").fetchone() == (1,)
+    finally:
+        con.close()
+
+def test_full_capacity_returns_429(monkeypatch):
+    from threading import BoundedSemaphore
+    import app as module
+    slots=BoundedSemaphore(1)
+    slots.acquire()
+    monkeypatch.setattr(module,"slots",slots)
+    response=TestClient(app).post("/api/tests",json={"profile":"decision","text":"boundary"})
+    assert response.status_code==429
+    assert response.headers["retry-after"]=="5"

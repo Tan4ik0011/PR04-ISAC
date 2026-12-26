@@ -2,6 +2,8 @@ name: Verify and publish
 on:
   push:
     branches: [main]
+    tags: ['v*-course*']
+  workflow_dispatch:
   pull_request:
 permissions:
   contents: read
@@ -18,7 +20,7 @@ jobs:
       - run: python -m eval.check
       - run: python build_site.py
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           path: static
   model-quality:
@@ -36,13 +38,21 @@ jobs:
           docker logs model
           exit 1
       - run: python -m eval.gate
+      - name: Confirm the same gate rejects swapped test assignments
+        run: |
+          rc=0
+          python -m eval.negative_control || rc=$?
+          test "$rc" -eq 1
+          test -s negative-control.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: quality-gate
-          path: quality-gate.json
+          path: |
+            quality-gate.json
+            negative-control.json
   publish:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [verify, model-quality]
     runs-on: ubuntu-latest
     permissions:
@@ -55,4 +65,3 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
-

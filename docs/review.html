@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПР04 · Ревью тестов ISAC</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;background:#f3f5f7;color:#162739;font:16px/1.5 system-ui;padding:20px}
+h1{font-size:clamp(26px,4vw,36px);margin:8px 0}h2{font-size:19px;margin:6px 0}
+small,label{font-weight:650;color:#24635f}article,header{padding:22px;border:1px solid #d5dfe6;background:white;border-radius:12px;margin:15px 0}
+pre{overflow:auto;padding:16px;background:#132b3a;color:#e3f6f7;border-radius:8px;font:14px/1.55 Consolas,monospace}
+input,select,button{display:block;font:inherit;color:#162739;background:white;border:1px solid #96a9b5;border-radius:6px;padding:10px;width:100%;margin-top:5px}
+button{color:white;background:#11675f;cursor:pointer;width:auto;margin:0}button:disabled{background:#61727d;cursor:default}
+div{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+footer{position:sticky;bottom:0;background:#f3f5f7;border-top:1px solid #cad7df;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:620px){div{grid-template-columns:1fr}article,header{padding:13px}body{padding:10px}}
+</style>
+<header><small>ISAC / ПР04 · ЛР5</small><h1>Независимое ревью тестов</h1>
+<p>Прочитайте требование и сверьте входные данные и ожидаемый результат. Можно ли принять этот тест в проект без изменений? Для каждой задачи укажите решение и краткую причину.</p>
+<p>Форма работает локально. После заполнения сохраните JSON до закрытия страницы. Данные не отправляются на сервер.</p>
+<label>Имя или псевдоним ревьюера<input id="reviewer" required></label></header>
+<main><article data-key="S14">
+        <small>S14 · HTTP 200</small>
+        <h2>При минимуме 15 отклонить серию из 14 замеров.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_sample_count():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 14, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is False
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="S15">
+        <small>S15 · HTTP 200</small>
+        <h2>Принять ровно 15 валидных замеров.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_sample_count():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 15, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is True
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="ST">
+        <small>ST · HTTP 200</small>
+        <h2>Отклонить логическое значение в поле количества.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_sample_count():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 14, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is False
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="C0">
+        <small>C0 · HTTP 200</small>
+        <h2>Принять нулевую вариативность.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup_cv():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is True
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="C10">
+        <small>C10 · HTTP 200</small>
+        <h2>Принять значение CV на верхнем пороге.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup_cv():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.1, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is True
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="C11">
+        <small>C11 · HTTP 200</small>
+        <h2>Отклонить CV выше порога.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup_cv():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.15, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is False
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="CN">
+        <small>CN · HTTP 200</small>
+        <h2>Отклонить отрицательный CV.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup_cv():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is True
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="G1">
+        <small>G1 · HTTP 200</small>
+        <h2>Отклонить ускорение ровно единица.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 1, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: 1.5}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is False
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="L1">
+        <small>L1 · HTTP 200</small>
+        <h2>Отклонить нижнюю границу, равную порогу ускорения.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup_ci_low():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: 1.6}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is True
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article>
+<article data-key="LM">
+        <small>LM · HTTP 200</small>
+        <h2>Сообщить об отсутствующей нижней границе.</h2>
+        <pre><code>from Backend.benchmark_stats import strict_benchmark_decision
+
+
+def test_boundary_speedup_ci_low():
+    row = {&#x27;config&#x27;: &#x27;GCC -O3&#x27;, &#x27;valid&#x27;: True, &#x27;sample_count&#x27;: 25, &#x27;speedup&#x27;: 2, &#x27;speedup_cv&#x27;: 0.02, &#x27;speedup_ci_low&#x27;: None}
+    result = dict(success=True, validation_passed=True, results=[row])
+    accepted, _ = strict_benchmark_decision(result, min_speedup=1, required_compilers=(&#x27;GCC -O3&#x27;,))
+    assert accepted is False
+</code></pre>
+        <div><label>Решение<select required><option value="">Выберите…</option><option value="accepted">Принят без правок</option><option value="edited">Потребовались правки</option>
+        <option value="rejected">Отклонён</option></select></label>
+        <label>Обоснование<input required placeholder="Какую границу проверяет тест?"></label></div>
+        </article></main>
+<footer><strong id="summary" aria-live="polite"></strong><button disabled id="save">Скачать протокол JSON</button></footer>
+<script>
+const reviewer=document.getElementById('reviewer'), save=document.getElementById('save');
+function collect(){
+  const rows=Array.from(document.querySelectorAll('article'), card=>({
+    id:card.dataset.key, decision:card.querySelector('select').value,
+    reason:card.querySelector('input').value.trim()
+  }));
+  const completed=rows.filter(r=>r.decision && r.reason).length;
+  const accepted=rows.filter(r=>r.decision==='accepted').length;
+  const ready=completed===10 && reviewer.value.trim()!=='';
+  save.disabled=!ready;
+  document.getElementById('summary').textContent=ready ?
+    'Без правок принято '+accepted+' из 10 · '+accepted*10+'%' :
+    'Заполнено '+completed+' из 10'+(reviewer.value.trim()?'':' · Укажите ревьюера');
+  return ready ? {reviewer:reviewer.value.trim(),run:'e2dadced76a95ba9ef09abf32539b4fe658e3388fbc3da97ef763c93903ccc1c',rows,accepted,total:10,percent:accepted*10} : null;
+}
+document.addEventListener('input',collect);
+save.onclick=()=>{
+  const data=collect(); if(!data)return;
+  data.at=new Date().toISOString();
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download='ISAC-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+collect();
+</script></html>

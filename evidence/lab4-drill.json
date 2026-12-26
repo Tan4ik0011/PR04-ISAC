@@ -1,0 +1,69 @@
+{
+  "initial": {
+    "at": "2026-12-24T21:33:12.687852+00:00",
+    "state": "healthy"
+  },
+  "alarm": {
+    "at": "2026-12-24T21:33:50.708138+00:00",
+    "state": "firing"
+  },
+  "during_outage": {
+    "http": 503,
+    "status": "unavailable",
+    "elapsed": 4.048,
+    "attempts": [
+      {
+        "state": "unavailable",
+        "ms": 4015
+      }
+    ]
+  },
+  "restored": {
+    "at": "2026-12-24T21:34:09.722034+00:00",
+    "state": "healthy"
+  },
+  "events": [
+    {
+      "at": "2026-12-24T21:34:09.722034+00:00",
+      "state": "healthy"
+    },
+    {
+      "at": "2026-12-24T21:33:50.708138+00:00",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-24T21:33:12.687852+00:00",
+      "state": "healthy"
+    }
+  ],
+  "rollback": {
+    "deployment": "previous",
+    "image": "sha256:785f778f9ecacdd0db47a4fd1efaee50aa83b13b8fff1f380f9c24ea25f474e9",
+    "generation": {
+      "http": 200,
+      "status": "validated",
+      "elapsed": 3.518,
+      "attempts": [
+        {
+          "state": "validated",
+          "ms": 3493
+        }
+      ]
+    }
+  },
+  "forward": {
+    "deployment": "current",
+    "image": "sha256:f01a20d22419793937249bd5b7d6fdfc868b9fdc2d9ab319fa24e33cfd4239d2",
+    "generation": {
+      "http": 200,
+      "status": "validated",
+      "elapsed": 2.803,
+      "attempts": [
+        {
+          "state": "validated",
+          "ms": 2794
+        }
+      ]
+    }
+  }
+}
